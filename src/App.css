@@ -2161,35 +2161,61 @@ footer > button {
 }
 
 /* ===== Haqiqiyroq telefon, g'ilof va zaryadlagich rasmlari ===== */
+.product-art {
+  padding: 22px 0 18px;
+}
+
 .gadget {
   display: block;
-  height: 232px;
+  height: 200px;
   width: auto;
   overflow: visible;
   transform: rotate(-5deg);
-  transition: transform .5s;
-  filter: drop-shadow(0 14px 16px #0007);
+  transition: scale .5s;
+  filter: drop-shadow(0 12px 14px #0007);
+  animation: gadgetFloat 4.6s ease-in-out infinite;
 }
 
 .gadget-charger {
-  height: 178px;
+  height: 158px;
+}
+
+.product-card:nth-child(2n) .gadget,
+.product-card:nth-child(2n) .product-photo {
+  animation-delay: -1.5s;
+}
+
+.product-card:nth-child(3n) .gadget,
+.product-card:nth-child(3n) .product-photo {
+  animation-delay: -3s;
 }
 
 .product-card:hover .gadget,
 .product-card:hover .product-photo {
-  transform: rotate(-1deg) translateY(-6px) scale(1.04);
+  scale: 1.05;
 }
 
 .product-photo {
-  width: 84%;
-  height: 84%;
+  width: 78%;
+  height: 78%;
   object-fit: contain;
-  transition: transform .5s;
-  filter: drop-shadow(0 14px 16px #0007);
+  transition: scale .5s;
+  filter: drop-shadow(0 12px 14px #0007);
+  animation: gadgetFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes gadgetFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-1deg);
+  }
 }
 
 .cart-thumb .gadget {
   height: 72px;
+  animation: none;
   transform: rotate(-5deg);
   filter: none;
 }
@@ -2202,6 +2228,7 @@ footer > button {
   width: 100%;
   height: 100%;
   padding: 6px;
+  animation: none;
   filter: none;
 }
 
@@ -2219,16 +2246,30 @@ footer > button {
 }
 
 @media (max-width: 700px) {
+  .product-art {
+    padding: 16px 0 14px;
+  }
+
   .gadget {
-    height: 168px;
+    height: 148px;
   }
 
   .gadget-charger {
-    height: 130px;
+    height: 116px;
   }
 
   .filters {
     overflow-x: visible;
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .gadget {
+    height: 128px;
+  }
+
+  .gadget-charger {
+    height: 102px;
   }
 }
