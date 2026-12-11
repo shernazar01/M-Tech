@@ -2339,3 +2339,32 @@ footer > button {
   object-fit: contain;
   object-position: center;
 }
+
+
+/* ===== Samsung S25 Ultra: rasm balandligini boshqa telefonlar bilan tenglashtirish ===== */
+/* Boshqa telefonlarning .gadget rasmlari 200px balandlikda, shu rasm ham shu o'lchamda. */
+.product-card .product-art > img.product-photo {
+  display: block !important;
+  width: auto !important;
+  height: 200px !important;
+  max-width: 90% !important;
+  max-height: 100% !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: auto !important;
+}
+
+@media (max-width: 700px) {
+  .product-card .product-art > img.product-photo {
+    height: 148px !important;
+    max-width: 90% !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-card .product-art > img.product-photo {
+    height: 128px !important;
+    max-width: 90% !important;
+  }
+}
