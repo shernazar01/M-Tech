@@ -2283,3 +2283,49 @@ footer > button {
     height: 102px;
   }
 }
+
+
+/* ===== Product rasmlari: barcha ekranlarda to'liq ko'rinishi ===== */
+.product-art {
+  padding: 14px 10px;
+  display: grid;
+  place-items: center;
+}
+
+.product-art .phone-mock {
+  transform: rotate(-9deg) scale(.74);
+  transform-origin: center;
+}
+
+.product-art .product-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Telefon rasmi va gadget animatsiyalari o'z holicha saqlanadi */
+@media (max-width: 700px) {
+  .product-art {
+    padding: 10px;
+  }
+
+  .product-art .phone-mock {
+    transform: rotate(-9deg) scale(.54);
+  }
+}
+
+@media (max-width: 380px) {
+  .product-art {
+    padding: 8px;
+  }
+
+  .product-art .phone-mock {
+    transform: rotate(-9deg) scale(.48);
+  }
+}
