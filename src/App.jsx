@@ -896,7 +896,7 @@ export default function App() {
         <Sparkles size={14} />
         <span>M-TECH SMARTFONLAR MARKAZI</span>
         <span className="announcement-divider">•</span>
-        <span>JARQO‘RG‘ON</span>
+        <span>SURXONDARYO</span>
       </div>
 
       <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
@@ -953,7 +953,7 @@ export default function App() {
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="eyebrow-dot" />
-              M-TECH · JARQO‘RG‘ON
+              M-TECH · SURXONDARYO
             </div>
 
             <h1>
@@ -1066,7 +1066,7 @@ export default function App() {
                 <i>✳</i>
                 <span>AKSESSUARLAR</span>
                 <i>✳</i>
-                <span>M-TECH JARQO‘RG‘ON</span>
+                <span>M-TECH SURXONDARYO</span>
                 <i>✳</i>
               </div>
             ))}
@@ -1298,7 +1298,7 @@ export default function App() {
             <h2>
               M-TECH
               <br />
-              <em>Jarqo‘rg‘on.</em>
+              <em>Surxondaryo.</em>
             </h2>
           </div>
 
