@@ -2329,3 +2329,13 @@ footer > button {
     transform: rotate(-9deg) scale(.48);
   }
 }
+
+/* Samsung kartasidagi rasmni boshqa telefonlar bilan bir xil ko'lamga keltirish */
+.product-card:nth-child(3) .product-photo {
+  width: 82%;
+  height: 82%;
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+  object-position: center;
+}
