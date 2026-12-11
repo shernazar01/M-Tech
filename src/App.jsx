@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -71,6 +70,50 @@ const products = [
     colorName: "Binafsha",
     tag: "",
   },
+  {
+    id: 5,
+    brand: "AKSESSUAR",
+    name: "iPhone uchun qopqoq",
+    description: "Silikon · MagSafe · Yumshoq ushlash",
+    category: "Qopqoq",
+    model: "case",
+    color: "blue",
+    colorName: "Ko‘k",
+    tag: "YANGI",
+  },
+  {
+    id: 6,
+    brand: "AKSESSUAR",
+    name: "Samsung uchun qopqoq",
+    description: "Zarbadan himoya · Ingichka dizayn",
+    category: "Qopqoq",
+    model: "case",
+    color: "black",
+    colorName: "Qora",
+    tag: "",
+  },
+  {
+    id: 7,
+    brand: "AKSESSUAR",
+    name: "Tez zaryadlagich 65W",
+    description: "USB-C · Tez zaryadlash",
+    category: "Zaryadka",
+    model: "charger",
+    color: "silver",
+    colorName: "Oq",
+    tag: "TEZKOR",
+  },
+  {
+    id: 8,
+    brand: "AKSESSUAR",
+    name: "Zaryadlagich 20W",
+    description: "USB-C · Ixcham va yengil",
+    category: "Zaryadka",
+    model: "charger",
+    color: "black",
+    colorName: "Qora",
+    tag: "",
+  },
 ];
 
 const BASE = import.meta.env.BASE_URL;
@@ -100,12 +143,50 @@ function AppleLogo() {
   );
 }
 
+function AccessoryMock({ color, model, large }) {
+  const className = `phone-mock acc-mock ${color} model-${model} ${
+    large ? "phone-large" : ""
+  }`;
+
+  if (model === "case") {
+    return (
+      <div className={className}>
+        <div className="phone-frame">
+          <div className="phone-back">
+            <div className="case-cut">
+              <i className="c-lens c1" />
+              <i className="c-lens c2" />
+              <i className="c-lens c3" />
+            </div>
+            <span className="case-ring" />
+            <span className="brand-word">MagSafe</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={className}>
+      <div className="brick">
+        <span className="port" />
+        <span className="watt">FAST</span>
+        <small className="watt-sub">USB-C</small>
+      </div>
+    </div>
+  );
+}
+
 function PhoneMock({
   color = "silver",
   large = false,
   model = "iphone",
   view = "back",
 }) {
+  if (model === "case" || model === "charger") {
+    return <AccessoryMock color={color} model={model} large={large} />;
+  }
+
   const className = `phone-mock ${color} model-${model} view-${view} ${
     large ? "phone-large" : ""
   }`;
@@ -395,7 +476,7 @@ export default function App() {
         <Sparkles size={14} />
         <span>M-TECH SMARTFONLAR MARKAZI</span>
         <span className="announcement-divider">•</span>
-        <span>SURXONDARYO</span>
+        <span>JARQO‘RG‘ON</span>
       </div>
 
       <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
@@ -452,7 +533,7 @@ export default function App() {
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="eyebrow-dot" />
-              M-TECH · SURXONDARYO
+              M-TECH · JARQO‘RG‘ON
             </div>
 
             <h1>
@@ -565,7 +646,7 @@ export default function App() {
                 <i>✳</i>
                 <span>AKSESSUARLAR</span>
                 <i>✳</i>
-                <span>M-TECH SURXONDARYO</span>
+                <span>M-TECH JARQO‘RG‘ON</span>
                 <i>✳</i>
               </div>
             ))}
@@ -667,12 +748,12 @@ export default function App() {
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Telefon qidirish..."
+                  placeholder="Qidirish..."
                 />
               </label>
 
               <div className="filters">
-                {["Barchasi", "Apple", "Samsung", "Xiaomi"].map(
+                {["Barchasi", "Apple", "Samsung", "Xiaomi", "Qopqoq", "Zaryadka"].map(
                   (category) => (
                     <button
                       key={category}
@@ -739,7 +820,7 @@ export default function App() {
 
           {filteredProducts.length === 0 && (
             <div className="empty-state">
-              Bu qidiruv bo‘yicha telefon topilmadi.
+              Bu qidiruv bo‘yicha hech narsa topilmadi.
             </div>
           )}
 
@@ -797,7 +878,7 @@ export default function App() {
             <h2>
               M-TECH
               <br />
-              <em>Surxondaryo.</em>
+              <em>Jarqo‘rg‘on.</em>
             </h2>
           </div>
 
