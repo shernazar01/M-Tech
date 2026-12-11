@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -26,15 +26,17 @@ const INSTAGRAM = "https://www.instagram.com/m.techmobi_surxondaryo/";
 const PHONE = "+998 94 440 00 61";
 
 const products = [
+  // Haqiqiy rasm qo‘shish: rasmni public/products/ papkasiga tashlang va
+  // pastdagi mahsulotga  photo: "products/fayl-nomi.png"  qatorini yozing.
   {
     id: 1,
     brand: "APPLE",
     name: "iPhone 16 Pro Max",
-    description: "Premium kamera · Pro dizayn",
+    description: "Titan korpus · Pro kamera",
     category: "Apple",
     model: "iphone",
-    color: "silver",
-    colorName: "Kumush",
+    color: "natural",
+    colorName: "Natural titan",
     tag: "TOP TANLOV",
   },
   {
@@ -44,19 +46,19 @@ const products = [
     description: "Kuchli kamera · Tezkor ishlash",
     category: "Apple",
     model: "iphone",
-    color: "blue",
-    colorName: "Ko‘k",
+    color: "desert",
+    colorName: "Desert titan",
     tag: "PRO",
   },
   {
     id: 3,
     brand: "SAMSUNG",
     name: "Galaxy S25 Ultra",
-    description: "Katta ekran · Premium imkoniyatlar",
+    description: "Katta ekran · 4 ta kamera",
     category: "Samsung",
     model: "samsung",
     color: "black",
-    colorName: "Qora",
+    colorName: "Titan qora",
     tag: "FLAGMAN",
   },
   {
@@ -67,51 +69,91 @@ const products = [
     category: "Xiaomi",
     model: "redmi",
     color: "purple",
-    colorName: "Binafsha",
+    colorName: "Coral binafsha",
     tag: "",
   },
   {
     id: 5,
-    brand: "AKSESSUAR",
-    name: "iPhone uchun qopqoq",
-    description: "Silikon · MagSafe · Yumshoq ushlash",
-    category: "Qopqoq",
+    brand: "APPLE · G‘ILOF",
+    name: "iPhone 16 Pro Max g‘ilofi",
+    description: "Silikon · MagSafe · Aynan shu model uchun",
+    category: "G‘ilof",
     model: "case",
-    color: "blue",
-    colorName: "Ko‘k",
+    fit: "iphone",
+    color: "stone",
+    colorName: "Kulrang (Stone)",
     tag: "YANGI",
   },
   {
     id: 6,
-    brand: "AKSESSUAR",
-    name: "Samsung uchun qopqoq",
-    description: "Zarbadan himoya · Ingichka dizayn",
-    category: "Qopqoq",
+    brand: "APPLE · G‘ILOF",
+    name: "iPhone 16 Pro g‘ilofi",
+    description: "Silikon · MagSafe · Aynan shu model uchun",
+    category: "G‘ilof",
     model: "case",
+    fit: "iphone",
+    color: "navy",
+    colorName: "To‘q ko‘k (Navy)",
+    tag: "",
+  },
+  {
+    id: 7,
+    brand: "SAMSUNG · G‘ILOF",
+    name: "Galaxy S25 Ultra g‘ilofi",
+    description: "Zarbadan himoya · 4 kamera uchun",
+    category: "G‘ilof",
+    model: "case",
+    fit: "samsung",
     color: "black",
     colorName: "Qora",
     tag: "",
   },
   {
-    id: 7,
-    brand: "AKSESSUAR",
-    name: "Tez zaryadlagich 65W",
-    description: "USB-C · Tez zaryadlash",
+    id: 8,
+    brand: "XIAOMI · G‘ILOF",
+    name: "Redmi Note 14 Pro g‘ilofi",
+    description: "Yumshoq silikon · Aynan shu model uchun",
+    category: "G‘ilof",
+    model: "case",
+    fit: "redmi",
+    color: "lavender",
+    colorName: "Binafsha",
+    tag: "",
+  },
+  {
+    id: 9,
+    brand: "APPLE · ZARYADKA",
+    name: "Apple 20W USB-C adapter",
+    description: "iPhone uchun tez zaryadlash",
     category: "Zaryadka",
     model: "charger",
-    color: "silver",
+    fit: "apple",
+    color: "white",
     colorName: "Oq",
     tag: "TEZKOR",
   },
   {
-    id: 8,
-    brand: "AKSESSUAR",
-    name: "Zaryadlagich 20W",
-    description: "USB-C · Ixcham va yengil",
+    id: 10,
+    brand: "SAMSUNG · ZARYADKA",
+    name: "Samsung 45W adapter",
+    description: "Super Fast Charging · USB-C",
     category: "Zaryadka",
     model: "charger",
+    fit: "samsung",
     color: "black",
     colorName: "Qora",
+    tag: "",
+  },
+  {
+    id: 11,
+    brand: "XIAOMI · ZARYADKA",
+    name: "Xiaomi 67W adapter",
+    description: "Turbo zaryadlash · USB-C",
+    category: "Zaryadka",
+    model: "charger",
+    fit: "xiaomi",
+    color: "white",
+    colorName: "Oq",
     tag: "",
   },
 ];
@@ -143,50 +185,12 @@ function AppleLogo() {
   );
 }
 
-function AccessoryMock({ color, model, large }) {
-  const className = `phone-mock acc-mock ${color} model-${model} ${
-    large ? "phone-large" : ""
-  }`;
-
-  if (model === "case") {
-    return (
-      <div className={className}>
-        <div className="phone-frame">
-          <div className="phone-back">
-            <div className="case-cut">
-              <i className="c-lens c1" />
-              <i className="c-lens c2" />
-              <i className="c-lens c3" />
-            </div>
-            <span className="case-ring" />
-            <span className="brand-word">MagSafe</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className={className}>
-      <div className="brick">
-        <span className="port" />
-        <span className="watt">FAST</span>
-        <small className="watt-sub">USB-C</small>
-      </div>
-    </div>
-  );
-}
-
 function PhoneMock({
   color = "silver",
   large = false,
   model = "iphone",
   view = "back",
 }) {
-  if (model === "case" || model === "charger") {
-    return <AccessoryMock color={color} model={model} large={large} />;
-  }
-
   const className = `phone-mock ${color} model-${model} view-${view} ${
     large ? "phone-large" : ""
   }`;
@@ -247,6 +251,419 @@ function PhoneMock({
         </div>
       </div>
     </div>
+  );
+}
+
+const PALETTE = {
+  natural: {
+    frame: ["#e6e2d9", "#9a958b", "#d6d1c7", "#6c675e"],
+    back: ["#dcd7cd", "#b3ada1", "#c8c2b7"],
+    plate: ["#e6e2d9", "#bcb6aa"],
+    ink: "#6c675c",
+  },
+  desert: {
+    frame: ["#ecdccb", "#a58e79", "#dfcab5", "#7a6554"],
+    back: ["#dcc5af", "#b99d85", "#cfb59e"],
+    plate: ["#e7d4c1", "#bba38c"],
+    ink: "#7a6350",
+  },
+  black: {
+    frame: ["#80838a", "#2a2c31", "#6d7077", "#17181c"],
+    back: ["#3b3e45", "#16171b", "#2a2c32"],
+    plate: ["#474a52", "#1a1c21"],
+    ink: "#aeb2ba",
+  },
+  purple: {
+    frame: ["#dccdf7", "#7d66b0", "#cebaf0", "#54428a"],
+    back: ["#cdb6f3", "#8468c6", "#b8a0e9"],
+    plate: ["#2b2540", "#0e0c18"],
+    ink: "#4e3f7c",
+  },
+  stone: {
+    frame: ["#bdbcb6", "#8d8c86", "#adaca6", "#74736d"],
+    back: ["#b4b3ac", "#8b8a85", "#a2a19b"],
+    ink: "#6d6c67",
+  },
+  navy: {
+    frame: ["#4c5b84", "#27355a", "#3f4e77", "#1c2742"],
+    back: ["#41507c", "#222f52", "#35446e"],
+    ink: "#8d9cc7",
+  },
+  lavender: {
+    frame: ["#ded3f4", "#a58fd8", "#cfc0ee", "#8570bd"],
+    back: ["#d4c7f2", "#a891dc", "#c2b2ea"],
+    ink: "#7b66b3",
+  },
+  white: {
+    frame: ["#ffffff", "#d9dce3", "#f3f4f7", "#c3c7d0"],
+    back: ["#ffffff", "#dfe2e8", "#f1f3f6"],
+    ink: "#8a8f9a",
+  },
+};
+
+function GadgetDefs({ uid, pal }) {
+  const [f1, f2, f3, f4] = pal.frame;
+  const [b1, b2, b3] = pal.back;
+  const [p1, p2] = pal.plate || [b1, b2];
+
+  return (
+    <defs>
+      <linearGradient id={`${uid}f`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={f1} />
+        <stop offset=".3" stopColor={f2} />
+        <stop offset=".6" stopColor={f3} />
+        <stop offset="1" stopColor={f4} />
+      </linearGradient>
+      <linearGradient id={`${uid}b`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={b1} />
+        <stop offset=".55" stopColor={b2} />
+        <stop offset="1" stopColor={b3} />
+      </linearGradient>
+      <linearGradient id={`${uid}p`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={p1} />
+        <stop offset="1" stopColor={p2} />
+      </linearGradient>
+      <linearGradient id={`${uid}s`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" stopOpacity=".4" />
+        <stop offset=".42" stopColor="#fff" stopOpacity="0" />
+        <stop offset="1" stopColor="#000" stopOpacity=".2" />
+      </linearGradient>
+      <linearGradient id={`${uid}r`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#f5f6f9" />
+        <stop offset=".45" stopColor="#8b919d" />
+        <stop offset=".7" stopColor="#dcdfe6" />
+        <stop offset="1" stopColor="#5b616d" />
+      </linearGradient>
+      <linearGradient id={`${uid}k`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#e4e7ee" />
+        <stop offset=".5" stopColor="#8f95a2" />
+        <stop offset="1" stopColor="#c9ced8" />
+      </linearGradient>
+      <radialGradient id={`${uid}g`} cx=".38" cy=".32" r=".8">
+        <stop offset="0" stopColor="#5a63a8" />
+        <stop offset=".35" stopColor="#1c2144" />
+        <stop offset=".75" stopColor="#07080f" />
+      </radialGradient>
+      <filter id={`${uid}x`} x="-30%" y="-80%" width="160%" height="260%">
+        <feGaussianBlur stdDeviation="5" />
+      </filter>
+    </defs>
+  );
+}
+
+function Lens({ uid, cx, cy, r = 13 }) {
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={r + 2.6} fill="#000" opacity=".35" />
+      <circle cx={cx} cy={cy} r={r + 1.4} fill={`url(#${uid}r)`} />
+      <circle cx={cx} cy={cy} r={r - 1.6} fill="#0a0b10" />
+      <circle cx={cx} cy={cy} r={r - 3} fill={`url(#${uid}g)`} />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={r * 0.46}
+        fill="none"
+        stroke="#7482c8"
+        strokeOpacity=".5"
+        strokeWidth=".8"
+      />
+      <circle cx={cx} cy={cy} r={r * 0.2} fill="#06070c" />
+      <ellipse
+        cx={cx - r * 0.36}
+        cy={cy - r * 0.42}
+        rx={r * 0.3}
+        ry={r * 0.15}
+        fill="#fff"
+        opacity=".5"
+        transform={`rotate(-32 ${cx - r * 0.36} ${cy - r * 0.42})`}
+      />
+    </g>
+  );
+}
+
+function caseHoles(style, props) {
+  if (style === "samsung") {
+    return (
+      <>
+        {[84, 118, 152, 186].map((y) => (
+          <circle key={y} cx="60" cy={y} r="14.8" {...props} />
+        ))}
+        <circle cx="88" cy="92" r="4.6" {...props} />
+        <circle cx="88" cy="126" r="4" {...props} />
+      </>
+    );
+  }
+
+  if (style === "redmi") {
+    return <rect x="40" y="58" width="52" height="112" rx="26" {...props} />;
+  }
+
+  return <rect x="38" y="56" width="82" height="82" rx="25" {...props} />;
+}
+
+function Gadget({ kind, style, color }) {
+  const uid = useId().replace(/:/g, "");
+  const pal = PALETTE[color] || PALETTE.black;
+  const u = (name) => `url(#${uid}${name})`;
+  const isCharger = kind === "charger";
+
+  return (
+    <svg
+      className={`gadget gadget-${kind}`}
+      viewBox={isCharger ? "0 0 200 260" : "0 0 200 400"}
+      aria-hidden="true"
+    >
+      <GadgetDefs uid={uid} pal={pal} />
+
+      {kind === "phone" && (
+        <g>
+          <ellipse
+            cx="100"
+            cy="366"
+            rx="62"
+            ry="9"
+            fill="#000"
+            opacity=".5"
+            filter={u("x")}
+          />
+
+          {style === "iphone" && (
+            <g>
+              <rect x="26" y="102" width="4" height="12" rx="2" fill={pal.frame[1]} />
+              <rect x="26" y="126" width="4" height="24" rx="2" fill={pal.frame[1]} />
+              <rect x="26" y="158" width="4" height="24" rx="2" fill={pal.frame[1]} />
+              <rect x="170" y="140" width="4" height="38" rx="2" fill={pal.frame[1]} />
+              <rect x="170" y="262" width="4" height="24" rx="2" fill={pal.frame[1]} />
+              <rect x="28" y="48" width="144" height="304" rx="27" fill={u("f")} />
+              <rect x="28" y="48" width="144" height="304" rx="27" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth=".8" />
+              <rect x="31.5" y="51.5" width="137" height="297" rx="24" fill={u("b")} />
+              <rect x="31.5" y="51.5" width="137" height="297" rx="24" fill={u("s")} />
+              <rect x="41" y="61" width="72" height="72" rx="20" fill="#000" opacity=".28" transform="translate(1.5 3)" />
+              <rect x="41" y="61" width="72" height="72" rx="20" fill={u("p")} stroke="#fff" strokeOpacity=".5" strokeWidth=".9" />
+              <Lens uid={uid} cx={60} cy={80} r={13.5} />
+              <Lens uid={uid} cx={60} cy={114} r={13.5} />
+              <Lens uid={uid} cx={94} cy={97} r={13.5} />
+              <circle cx="98" cy="72" r="4.2" fill="#f4ead2" stroke="#8b919d" strokeWidth=".8" />
+              <circle cx="100" cy="123" r="4.6" fill="#0b0c11" stroke="#6a707c" strokeWidth=".8" />
+              <circle cx="82" cy="70" r="1.6" fill="#0b0c11" />
+              <g transform="translate(82 202) scale(1.4)" fill={pal.ink} opacity=".72">
+                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+              </g>
+            </g>
+          )}
+
+          {style === "samsung" && (
+            <g>
+              <rect x="28" y="102" width="3" height="40" rx="1.5" fill={pal.frame[1]} />
+              <rect x="169" y="132" width="3" height="40" rx="1.5" fill={pal.frame[1]} />
+              <rect x="169" y="190" width="3" height="22" rx="1.5" fill={pal.frame[1]} />
+              <rect x="30" y="44" width="140" height="312" rx="10" fill={u("f")} />
+              <rect x="30" y="44" width="140" height="312" rx="10" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth=".8" />
+              <rect x="33" y="47" width="134" height="306" rx="8" fill={u("b")} />
+              <rect x="33" y="47" width="134" height="306" rx="8" fill={u("s")} />
+              <Lens uid={uid} cx={58} cy={80} r={13} />
+              <Lens uid={uid} cx={58} cy={114} r={13} />
+              <Lens uid={uid} cx={58} cy={148} r={13} />
+              <Lens uid={uid} cx={58} cy={182} r={13} />
+              <circle cx="86" cy="86" r="4" fill="#f4ead2" stroke="#8b919d" strokeWidth=".8" />
+              <circle cx="86" cy="120" r="3.4" fill="#0b0c11" stroke="#6a707c" strokeWidth=".8" />
+              <text
+                x="100"
+                y="326"
+                textAnchor="middle"
+                fontSize="9"
+                letterSpacing="3"
+                fontWeight="700"
+                fontFamily="Space Grotesk, sans-serif"
+                fill={pal.ink}
+                opacity=".75"
+              >
+                SAMSUNG
+              </text>
+            </g>
+          )}
+
+          {style === "redmi" && (
+            <g>
+              <rect x="26" y="116" width="3" height="40" rx="1.5" fill={pal.frame[1]} />
+              <rect x="171" y="130" width="3" height="42" rx="1.5" fill={pal.frame[1]} />
+              <rect x="171" y="184" width="3" height="22" rx="1.5" fill={pal.frame[1]} />
+              <rect x="28" y="46" width="144" height="308" rx="22" fill={u("f")} />
+              <rect x="28" y="46" width="144" height="308" rx="22" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth=".8" />
+              <rect x="31.5" y="49.5" width="137" height="301" rx="19" fill={u("b")} />
+              <rect x="31.5" y="49.5" width="137" height="301" rx="19" fill={u("s")} />
+              <rect x="40" y="60" width="54" height="112" rx="27" fill="#000" opacity=".3" transform="translate(1.5 3)" />
+              <rect x="40" y="60" width="54" height="112" rx="27" fill={u("p")} stroke="#fff" strokeOpacity=".4" strokeWidth=".9" />
+              <Lens uid={uid} cx={67} cy={88} r={16} />
+              <Lens uid={uid} cx={67} cy={134} r={16} />
+              <circle cx="67" cy="160" r="3.2" fill="#f4ead2" />
+              <text
+                x="100"
+                y="330"
+                textAnchor="middle"
+                fontSize="13"
+                fontWeight="700"
+                fontStyle="italic"
+                fontFamily="Space Grotesk, sans-serif"
+                fill={pal.ink}
+                opacity=".7"
+              >
+                Redmi
+              </text>
+            </g>
+          )}
+        </g>
+      )}
+
+      {kind === "case" && (
+        <g>
+          <ellipse cx="100" cy="368" rx="64" ry="9" fill="#000" opacity=".5" filter={u("x")} />
+          <mask id={`${uid}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="400">
+            <rect width="200" height="400" fill="#fff" />
+            <g fill="#000">{caseHoles(style, {})}</g>
+          </mask>
+
+          <g mask={u("m")}>
+            <rect
+              x="24"
+              y="44"
+              width="152"
+              height="312"
+              rx={style === "samsung" ? 14 : style === "redmi" ? 28 : 34}
+              fill={u("b")}
+            />
+            <rect
+              x="24"
+              y="44"
+              width="152"
+              height="312"
+              rx={style === "samsung" ? 14 : style === "redmi" ? 28 : 34}
+              fill={u("s")}
+            />
+            <rect
+              x="31"
+              y="51"
+              width="138"
+              height="298"
+              rx={style === "samsung" ? 9 : style === "redmi" ? 22 : 28}
+              fill="none"
+              stroke="#000"
+              strokeOpacity=".16"
+              strokeWidth="1.2"
+            />
+            <rect
+              x="32"
+              y="52"
+              width="138"
+              height="298"
+              rx={style === "samsung" ? 9 : style === "redmi" ? 22 : 28}
+              fill="none"
+              stroke="#fff"
+              strokeOpacity=".22"
+              strokeWidth="1"
+            />
+          </g>
+
+          {caseHoles(style, {
+            fill: "none",
+            stroke: "#000",
+            strokeOpacity: ".5",
+            strokeWidth: "2.4",
+          })}
+          {caseHoles(style, {
+            fill: "none",
+            stroke: "#fff",
+            strokeOpacity: ".3",
+            strokeWidth: ".8",
+            transform: "translate(0 -1.6)",
+          })}
+
+          <rect x="21" y="100" width="4" height="14" rx="2" fill={pal.back[1]} />
+          <rect x="21" y="126" width="4" height="26" rx="2" fill={pal.back[1]} />
+          <rect x="175" y="140" width="4" height="40" rx="2" fill={pal.back[1]} />
+
+          {style === "iphone" && (
+            <g fill="none">
+              <circle cx="100" cy="236" r="35" stroke="#000" strokeOpacity=".14" strokeWidth="2" />
+              <circle cx="100" cy="236" r="35" stroke="#fff" strokeOpacity=".25" strokeWidth="1" transform="translate(0 -1)" />
+            </g>
+          )}
+        </g>
+      )}
+
+      {kind === "charger" && (
+        <g>
+          <ellipse cx="100" cy="206" rx="52" ry="7" fill="#000" opacity=".5" filter={u("x")} />
+          <rect x="75" y="160" width="11" height="42" rx="2" fill={u("k")} />
+          <rect x="114" y="160" width="11" height="42" rx="2" fill={u("k")} />
+          <rect x="75" y="160" width="11" height="42" rx="2" fill="none" stroke="#000" strokeOpacity=".2" strokeWidth=".7" />
+          <rect x="114" y="160" width="11" height="42" rx="2" fill="none" stroke="#000" strokeOpacity=".2" strokeWidth=".7" />
+
+          <path
+            d="M146 50 Q160 54 160 70 L160 148 Q160 162 146 166 Z"
+            fill={style === "samsung" ? "#0d0e12" : "#b9bdc8"}
+          />
+          <rect x="50" y="42" width="98" height="124" rx="18" fill={u("b")} />
+          <rect x="50" y="42" width="98" height="124" rx="18" fill={u("s")} />
+          <rect x="50" y="42" width="98" height="124" rx="18" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth=".9" />
+          <rect x="56" y="48" width="86" height="112" rx="14" fill="none" stroke="#000" strokeOpacity=".06" />
+
+          <rect x="81" y="60" width="38" height="13" rx="6.5" fill="#14161b" />
+          <rect x="87" y="64.5" width="26" height="4" rx="2" fill="#8d93a0" />
+
+          {style === "apple" && (
+            <text x="100" y="140" textAnchor="middle" fontSize="8" letterSpacing="2" fontFamily="Space Grotesk, sans-serif" fontWeight="700" fill={pal.ink} opacity=".6">
+              20W USB-C
+            </text>
+          )}
+
+          {style === "samsung" && (
+            <g fontFamily="Space Grotesk, sans-serif" fontWeight="700" textAnchor="middle">
+              <text x="99" y="108" fontSize="8" letterSpacing="2.5" fill={pal.ink} opacity=".85">SAMSUNG</text>
+              <text x="99" y="138" fontSize="22" fill={pal.ink}>45W</text>
+            </g>
+          )}
+
+          {style === "xiaomi" && (
+            <g fontFamily="Space Grotesk, sans-serif" fontWeight="700">
+              <rect x="62" y="88" width="20" height="20" rx="5" fill="#ff6900" />
+              <text x="72" y="102" textAnchor="middle" fontSize="10" fill="#fff">mi</text>
+              <text x="99" y="142" textAnchor="middle" fontSize="22" fill={pal.ink}>67W</text>
+            </g>
+          )}
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function ProductVisual({ product }) {
+  const [failed, setFailed] = useState(false);
+
+  if (product.photo && !failed) {
+    return (
+      <img
+        className="product-photo"
+        src={`${BASE}${product.photo}`}
+        alt={product.name}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  const kind =
+    product.model === "case"
+      ? "case"
+      : product.model === "charger"
+      ? "charger"
+      : "phone";
+
+  return (
+    <Gadget
+      kind={kind}
+      style={product.fit || product.model}
+      color={product.color}
+    />
   );
 }
 
@@ -359,7 +776,7 @@ export default function App() {
     const button = event?.currentTarget;
     const target = cartRef.current;
     const source =
-      button?.closest(".product-card")?.querySelector(".phone-mock");
+      button?.closest(".product-card")?.querySelector(".gadget, .product-photo");
 
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -753,7 +1170,7 @@ export default function App() {
               </label>
 
               <div className="filters">
-                {["Barchasi", "Apple", "Samsung", "Xiaomi", "Qopqoq", "Zaryadka"].map(
+                {["Barchasi", "Apple", "Samsung", "Xiaomi", "G‘ilof", "Zaryadka"].map(
                   (category) => (
                     <button
                       key={category}
@@ -785,10 +1202,10 @@ export default function App() {
                   )}
 
                   <span className="product-number">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  <PhoneMock color={product.color} model={product.model} />
+                  <ProductVisual product={product} />
                 </div>
 
                 <div className="product-info">
@@ -989,7 +1406,7 @@ export default function App() {
                   {cart.map((item) => (
                     <div className="cart-item" key={item.id}>
                       <div className={`cart-thumb art-${item.color}`}>
-                        <PhoneMock color={item.color} model={item.model} />
+                        <ProductVisual product={item} />
                       </div>
 
                       <div className="cart-item-info">
@@ -1029,7 +1446,7 @@ export default function App() {
                 </div>
 
                 <div className="cart-total">
-                  <span>Tanlangan telefonlar</span>
+                  <span>Tanlangan mahsulotlar</span>
                   <strong>{totalItems} dona</strong>
                 </div>
 
