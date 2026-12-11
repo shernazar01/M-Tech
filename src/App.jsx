@@ -802,6 +802,7 @@ export default function App() {
 
     const clone = source.cloneNode(true);
     clone.style.transform = "translate(-50%, -50%) rotate(-10deg) scale(.5)";
+    clone.style.animation = "none";
     clone.style.position = "absolute";
     clone.style.left = "0";
     clone.style.top = "0";
