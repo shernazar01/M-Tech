@@ -1131,8 +1131,8 @@ export default function App() {
             <Reveal className="feature-card feature-three" delay={240}>
               <span className="feature-number">03 / ALOQA</span>
               <div className="feature-mini-phone">
-                <PhoneMock color="purple" model="redmi" />
-              </div>
+                  <PhoneMock color="purple" model="iphone" />
+                </div>
               <div className="feature-copy">
                 <ShieldCheck size={23} />
                 <h3>Bevosita bog‘laning.</h3>
