@@ -54,9 +54,10 @@ const products = [
     id: 3,
     brand: "SAMSUNG",
     name: "Galaxy S25 Ultra",
-    description: "Katta ekran · 4 ta kamera",
+    description: "Katta ekran · Kuchli kamera tizimi",
     category: "Samsung",
     model: "samsung",
+    photo: "products/galaxy-s25-ultra.png",
     color: "black",
     colorName: "Titan qora",
     tag: "FLAGMAN",
@@ -100,7 +101,7 @@ const products = [
     id: 7,
     brand: "SAMSUNG · G‘ILOF",
     name: "Galaxy S25 Ultra g‘ilofi",
-    description: "Zarbadan himoya · 4 kamera uchun",
+    description: "Zarbadan himoya · S25 Ultra kamerasiga mos",
     category: "G‘ilof",
     model: "case",
     fit: "samsung",
@@ -385,11 +386,12 @@ function caseHoles(style, props) {
   if (style === "samsung") {
     return (
       <>
-        {[84, 118, 152, 186].map((y) => (
-          <circle key={y} cx="60" cy={y} r="14.8" {...props} />
+        {[69, 105.5, 141].map((y) => (
+          <circle key={y} cx="51" cy={y} r="17" {...props} />
         ))}
-        <circle cx="88" cy="92" r="4.6" {...props} />
-        <circle cx="88" cy="126" r="4" {...props} />
+        <circle cx="84" cy="70" r="10.2" {...props} />
+        <circle cx="84" cy="105" r="10.2" {...props} />
+        <circle cx="84" cy="87.5" r="3.6" {...props} />
       </>
     );
   }
@@ -461,12 +463,12 @@ function Gadget({ kind, style, color }) {
               <rect x="30" y="44" width="140" height="312" rx="10" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth=".8" />
               <rect x="33" y="47" width="134" height="306" rx="8" fill={u("b")} />
               <rect x="33" y="47" width="134" height="306" rx="8" fill={u("s")} />
-              <Lens uid={uid} cx={58} cy={80} r={13} />
-              <Lens uid={uid} cx={58} cy={114} r={13} />
-              <Lens uid={uid} cx={58} cy={148} r={13} />
-              <Lens uid={uid} cx={58} cy={182} r={13} />
-              <circle cx="86" cy="86" r="4" fill="#f4ead2" stroke="#8b919d" strokeWidth=".8" />
-              <circle cx="86" cy="120" r="3.4" fill="#0b0c11" stroke="#6a707c" strokeWidth=".8" />
+              <Lens uid={uid} cx={54} cy={69} r={14} />
+              <Lens uid={uid} cx={54} cy={105} r={14} />
+              <Lens uid={uid} cx={54} cy={141} r={14} />
+              <circle cx="85" cy="70" r="9" fill="#08090d" stroke="#5b616d" strokeWidth="2" />
+              <circle cx="85" cy="105" r="9" fill="#08090d" stroke="#5b616d" strokeWidth="2" />
+              <circle cx="85" cy="87.5" r="3.2" fill="#f4ead2" stroke="#8b919d" strokeWidth=".7" />
               <text
                 x="100"
                 y="326"
