@@ -16,6 +16,9 @@ import {
   Trash2,
   Sparkles,
   X,
+  MapPin,
+  Navigation,
+  Phone as PhoneIcon,
   Zap,
 } from "lucide-react";
 import "./App.css";
@@ -24,6 +27,32 @@ const TELEGRAM_USER = "sher_v1";
 const TELEGRAM = `https://t.me/${TELEGRAM_USER}`;
 const INSTAGRAM = "https://www.instagram.com/m.techmobi_surxondaryo/";
 const PHONE = "+998 94 440 00 61";
+
+// Filiallar. Yangi filial qo‘shish uchun { id: 2, soon: true } o‘rniga
+// pastdagi 1-filial kabi to‘liq obyekt yozing.
+const BRANCHES = [
+  {
+    id: 1,
+    name: "M-TECH Jarqo‘rg‘on",
+    address: "Jarqo‘rg‘on Dehqon bozori ro‘parasida",
+    phone: PHONE,
+    mapQuery: "Jarqo'rg'on Dehqon bozori, Surxondaryo",
+  },
+  { id: 2, soon: true },
+  { id: 3, soon: true },
+  { id: 4, soon: true },
+  { id: 5, soon: true },
+];
+
+const mapEmbedUrl = (branch) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(
+    branch.mapQuery
+  )}&hl=uz&z=16&output=embed`;
+
+const mapOpenUrl = (branch) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    branch.mapQuery
+  )}`;
 
 const products = [
   // Haqiqiy rasm qo‘shish: rasmni public/products/ papkasiga tashlang va
@@ -714,6 +743,15 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [bump, setBump] = useState(false);
   const cartRef = useRef(null);
+  const [activeBranch, setActiveBranch] = useState(0);
+  const mapRef = useRef(null);
+  const currentBranch = BRANCHES[activeBranch];
+
+  function selectBranch(index) {
+    if (BRANCHES[index].soon) return;
+    setActiveBranch(index);
+    mapRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -921,6 +959,7 @@ export default function App() {
           <button onClick={() => goTo("top")}>Bosh sahifa</button>
           <button onClick={() => goTo("catalog")}>Telefonlar</button>
           <button onClick={() => goTo("advantages")}>Afzalliklar</button>
+          <button onClick={() => goTo("branches")}>Filiallar</button>
           <button onClick={() => goTo("contact")}>Aloqa</button>
         </nav>
 
@@ -1286,6 +1325,132 @@ export default function App() {
           </div>
 
           <div className="banner-star">✳</div>
+        </section>
+
+        <section className="branches section-pad" id="branches">
+          <Reveal className="branches-head">
+            <div>
+              <div className="eyebrow">
+                <span className="eyebrow-dot" />
+                M-TECH FILIALLARI
+              </div>
+              <h2>
+                Filiallarimiz<span>.</span>
+              </h2>
+            </div>
+            <p>
+              Surxondaryo viloyatidagi M-TECH filiallari. Sizga qulay
+              filialni tanlang va xaritada ko‘ring.
+            </p>
+          </Reveal>
+
+          <div className="branches-layout">
+            <div className="branch-list">
+              {BRANCHES.map((branch, index) => (
+                <Reveal
+                  className="branch-item"
+                  delay={index * 80}
+                  key={branch.id}
+                >
+                  <article
+                    className={`branch-card ${
+                      index === activeBranch && !branch.soon
+                        ? "branch-active"
+                        : ""
+                    } ${branch.soon ? "branch-soon" : ""}`}
+                    onClick={() => selectBranch(index)}
+                  >
+                    <div className="branch-top">
+                      <span className="branch-index">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3>{branch.soon ? "Yangi filial" : branch.name}</h3>
+                      {branch.soon && (
+                        <span className="branch-badge">TEZ ORADA</span>
+                      )}
+                    </div>
+
+                    <div className="branch-rows">
+                      <div className="branch-row">
+                        <MapPin size={16} />
+                        <span>
+                          {branch.soon
+                            ? "Manzil tez orada qo‘shiladi"
+                            : branch.address}
+                        </span>
+                      </div>
+                      <div className="branch-row">
+                        <PhoneIcon size={16} />
+                        {branch.soon ? (
+                          <span>Telefon tez orada qo‘shiladi</span>
+                        ) : (
+                          <a
+                            href={`tel:${branch.phone.replace(/\s/g, "")}`}
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            {branch.phone}
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    {!branch.soon && (
+                      <div className="branch-actions">
+                        <button
+                          className="branch-btn primary"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            selectBranch(index);
+                          }}
+                        >
+                          <MapPin size={15} />
+                          Xaritada ko‘rish
+                        </button>
+                        <a
+                          className="branch-btn"
+                          href={mapOpenUrl(branch)}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <Navigation size={15} />
+                          Yo‘nalish
+                        </a>
+                      </div>
+                    )}
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal className="branch-map-wrap" delay={120}>
+              <div className="branch-map" ref={mapRef}>
+                <iframe
+                  key={currentBranch.id}
+                  title={`${currentBranch.name} xaritasi`}
+                  src={mapEmbedUrl(currentBranch)}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <div className="branch-map-caption">
+                  <span>
+                    <b>{currentBranch.name}</b>
+                    <small>{currentBranch.address}</small>
+                  </span>
+                  <a
+                    className="branch-btn primary"
+                    href={mapOpenUrl(currentBranch)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Google Maps
+                    <ArrowUpRight size={15} />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </section>
 
         <section className="contact section-pad" id="contact">
