@@ -5,6 +5,9 @@ import {
   ArrowUpRight,
   Camera,
   Instagram,
+  MapPin,
+  Phone,
+  ExternalLink,
   Check,
   Menu,
   Minus,
@@ -19,7 +22,6 @@ import {
   Zap,
 } from "lucide-react";
 import "./App.css";
-import Branches from "./Branches";
 
 const TELEGRAM_USER = "sher_v1";
 const TELEGRAM = `https://t.me/${TELEGRAM_USER}`;
@@ -705,6 +707,53 @@ function Reveal({ children, className = "", delay = 0 }) {
   );
 }
 
+function BranchesModal({ onClose }) {
+  const coordinates = "37°31'03.3\"N 67°25'00.8\"E";
+  const mapUrl = "https://www.google.com/maps?q=37.517583,67.416889";
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return (
+    <div className="branches-modal-backdrop" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) onClose();
+    }}>
+      <section className="branches-modal" role="dialog" aria-modal="true" aria-labelledby="branches-modal-title">
+        <div className="branches-modal-head">
+          <div>
+            <span className="eyebrow dark-eyebrow"><span className="eyebrow-dot" /> M-TECH MANZILLARI</span>
+            <h2 id="branches-modal-title">Bizning <span>filiallarimiz</span></h2>
+          </div>
+          <button className="branches-modal-close" onClick={onClose} aria-label="Yopish"><X size={22} /></button>
+        </div>
+        <div className="branches-modal-content">
+          <article className="branch-card branch-card-active">
+            <div className="branch-card-top"><h3>M-TECH Jarqo‘rg‘on</h3><span className="branch-status">Do‘kon</span></div>
+            <p className="branch-address"><MapPin size={17} /><span>Jarqo‘rg‘on Dehqon bozori ro‘parasida.</span></p>
+            <p className="branch-coordinates">{coordinates}</p>
+            <a className="branch-phone" href={`tel:${PHONE}`}><Phone size={16} /> {PHONE}</a>
+            <a className="branch-map-link" href={mapUrl} target="_blank" rel="noreferrer">Xaritada ochish <ExternalLink size={15} /></a>
+          </article>
+          <div className="branch-map">
+            <iframe title="M-TECH Jarqo‘rg‘on do‘koni xaritasi" src="https://www.google.com/maps?q=37.517583,67.416889&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <div className="branch-map-caption"><strong>M-TECH Jarqo‘rg‘on</strong><br />Dehqon bozori ro‘parasida</div>
+          </div>
+        </div>
+        <p className="branches-modal-note">Boshqa filiallar manzillari tasdiqlanmagani uchun hozircha xaritaga qo‘shilmadi.</p>
+      </section>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("Barchasi");
   const [search, setSearch] = useState("");
@@ -714,6 +763,7 @@ export default function App() {
   const [toast, setToast] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [bump, setBump] = useState(false);
+  const [branchesOpen, setBranchesOpen] = useState(false);
   const cartRef = useRef(null);
 
   useEffect(() => {
@@ -922,7 +972,6 @@ export default function App() {
           <button onClick={() => goTo("top")}>Bosh sahifa</button>
           <button onClick={() => goTo("catalog")}>Telefonlar</button>
           <button onClick={() => goTo("advantages")}>Afzalliklar</button>
-          <button onClick={() => goTo("branches")}>Filiallar</button>
           <button onClick={() => goTo("contact")}>Aloqa</button>
         </nav>
 
@@ -1290,8 +1339,6 @@ export default function App() {
           <div className="banner-star">✳</div>
         </section>
 
-        <Branches />
-
         <section className="contact section-pad" id="contact">
           <div>
             <div className="eyebrow dark-eyebrow">
@@ -1312,6 +1359,15 @@ export default function App() {
               ro‘parasida. Telefonlar va boshqa ma’lumotlar uchun
               biz bilan bog‘laning.
             </p>
+
+            <button
+              type="button"
+              className="contact-link address-branches-trigger"
+              onClick={() => setBranchesOpen(true)}
+            >
+              Bizning manzillarimiz
+              <ArrowUpRight size={19} />
+            </button>
 
             <a
               className="contact-link"
@@ -1339,6 +1395,8 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      {branchesOpen && <BranchesModal onClose={() => setBranchesOpen(false)} />}
 
       <footer>
         <a href="#top" className="brand footer-brand">
