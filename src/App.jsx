@@ -1354,12 +1354,6 @@ export default function App() {
           </div>
 
           <div className="contact-right">
-            <p>
-              Do‘kon manzili: Jarqo‘rg‘on Dehqon bozori
-              ro‘parasida. Telefonlar va boshqa ma’lumotlar uchun
-              biz bilan bog‘laning.
-            </p>
-
             <button
               type="button"
               className="contact-link address-branches-trigger"
