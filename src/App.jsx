@@ -1,3 +1,4 @@
+
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -29,8 +30,6 @@ const INSTAGRAM = "https://www.instagram.com/m.techmobi_surxondaryo/";
 const PHONE = "+998 94 440 00 61";
 
 const products = [
-  // Haqiqiy rasm qo‘shish: rasmni public/products/ papkasiga tashlang va
-  // pastdagi mahsulotga  photo: "products/fayl-nomi.png"  qatorini yozing.
   {
     id: 1,
     brand: "APPLE",
@@ -472,17 +471,7 @@ function Gadget({ kind, style, color }) {
               <circle cx="85" cy="70" r="9" fill="#08090d" stroke="#5b616d" strokeWidth="2" />
               <circle cx="85" cy="105" r="9" fill="#08090d" stroke="#5b616d" strokeWidth="2" />
               <circle cx="85" cy="87.5" r="3.2" fill="#f4ead2" stroke="#8b919d" strokeWidth=".7" />
-              <text
-                x="100"
-                y="326"
-                textAnchor="middle"
-                fontSize="9"
-                letterSpacing="3"
-                fontWeight="700"
-                fontFamily="Space Grotesk, sans-serif"
-                fill={pal.ink}
-                opacity=".75"
-              >
+              <text x="100" y="326" textAnchor="middle" fontSize="9" letterSpacing="3" fontWeight="700" fontFamily="Space Grotesk, sans-serif" fill={pal.ink} opacity=".75">
                 SAMSUNG
               </text>
             </g>
@@ -502,17 +491,7 @@ function Gadget({ kind, style, color }) {
               <Lens uid={uid} cx={67} cy={88} r={16} />
               <Lens uid={uid} cx={67} cy={134} r={16} />
               <circle cx="67" cy="160" r="3.2" fill="#f4ead2" />
-              <text
-                x="100"
-                y="330"
-                textAnchor="middle"
-                fontSize="13"
-                fontWeight="700"
-                fontStyle="italic"
-                fontFamily="Space Grotesk, sans-serif"
-                fill={pal.ink}
-                opacity=".7"
-              >
+              <text x="100" y="330" textAnchor="middle" fontSize="13" fontWeight="700" fontStyle="italic" fontFamily="Space Grotesk, sans-serif" fill={pal.ink} opacity=".7">
                 Redmi
               </text>
             </g>
@@ -529,44 +508,10 @@ function Gadget({ kind, style, color }) {
           </mask>
 
           <g mask={u("m")}>
-            <rect
-              x="24"
-              y="44"
-              width="152"
-              height="312"
-              rx={style === "samsung" ? 14 : style === "redmi" ? 28 : 34}
-              fill={u("b")}
-            />
-            <rect
-              x="24"
-              y="44"
-              width="152"
-              height="312"
-              rx={style === "samsung" ? 14 : style === "redmi" ? 28 : 34}
-              fill={u("s")}
-            />
-            <rect
-              x="31"
-              y="51"
-              width="138"
-              height="298"
-              rx={style === "samsung" ? 9 : style === "redmi" ? 22 : 28}
-              fill="none"
-              stroke="#000"
-              strokeOpacity=".16"
-              strokeWidth="1.2"
-            />
-            <rect
-              x="32"
-              y="52"
-              width="138"
-              height="298"
-              rx={style === "samsung" ? 9 : style === "redmi" ? 22 : 28}
-              fill="none"
-              stroke="#fff"
-              strokeOpacity=".22"
-              strokeWidth="1"
-            />
+            <rect x="24" y="44" width="152" height="312" rx={style === "samsung" ? 14 : style === "redmi" ? 28 : 34} fill={u("b")} />
+            <rect x="24" y="44" width="152" height="312" rx={style === "samsung" ? 14 : style === "redmi" ? 28 : 34} fill={u("s")} />
+            <rect x="31" y="51" width="138" height="298" rx={style === "samsung" ? 9 : style === "redmi" ? 22 : 28} fill="none" stroke="#000" strokeOpacity=".16" strokeWidth="1.2" />
+            <rect x="32" y="52" width="138" height="298" rx={style === "samsung" ? 9 : style === "redmi" ? 22 : 28} fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="1" />
           </g>
 
           {caseHoles(style, {
@@ -603,16 +548,11 @@ function Gadget({ kind, style, color }) {
           <rect x="114" y="160" width="11" height="42" rx="2" fill={u("k")} />
           <rect x="75" y="160" width="11" height="42" rx="2" fill="none" stroke="#000" strokeOpacity=".2" strokeWidth=".7" />
           <rect x="114" y="160" width="11" height="42" rx="2" fill="none" stroke="#000" strokeOpacity=".2" strokeWidth=".7" />
-
-          <path
-            d="M146 50 Q160 54 160 70 L160 148 Q160 162 146 166 Z"
-            fill={style === "samsung" ? "#0d0e12" : "#b9bdc8"}
-          />
+          <path d="M146 50 Q160 54 160 70 L160 148 Q160 162 146 166 Z" fill={style === "samsung" ? "#0d0e12" : "#b9bdc8"} />
           <rect x="50" y="42" width="98" height="124" rx="18" fill={u("b")} />
           <rect x="50" y="42" width="98" height="124" rx="18" fill={u("s")} />
           <rect x="50" y="42" width="98" height="124" rx="18" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth=".9" />
           <rect x="56" y="48" width="86" height="112" rx="14" fill="none" stroke="#000" strokeOpacity=".06" />
-
           <rect x="81" y="60" width="38" height="13" rx="6.5" fill="#14161b" />
           <rect x="87" y="64.5" width="26" height="4" rx="2" fill="#8d93a0" />
 
@@ -707,8 +647,9 @@ function Reveal({ children, className = "", delay = 0 }) {
   );
 }
 
-
 function BranchesModal({ onClose }) {
+  const [mapStyle, setMapStyle] = useState("color");
+
   const coordinates = "37°31'03.3\"N 67°25'00.8\"E";
   const mapUrl = "https://www.google.com/maps?q=37.517583,67.416889";
 
@@ -789,14 +730,42 @@ function BranchesModal({ onClose }) {
             </a>
           </article>
 
-          <div className="branch-map">
-            <iframe
-              title="Jarqo‘rg‘on xaritasi"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=67.4135%2C37.5155%2C67.4203%2C37.5197&layer=mapnik&marker=37.517583%2C67.416889"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div className="branch-map-area">
+            <div className="branch-map-toolbar">
+              <span>Xarita ko‘rinishi</span>
+
+              <div className="branch-map-switch">
+                <button
+                  type="button"
+                  className={mapStyle === "color" ? "active" : ""}
+                  onClick={() => setMapStyle("color")}
+                >
+                  Rangli
+                </button>
+
+                <button
+                  type="button"
+                  className={mapStyle === "gray" ? "active" : ""}
+                  onClick={() => setMapStyle("gray")}
+                >
+                  Rangsiz
+                </button>
+              </div>
+            </div>
+
+            <div
+              className={`branch-map ${
+                mapStyle === "gray" ? "branch-map-gray" : ""
+              }`}
+            >
+              <iframe
+                title="M-TECH Jarqo‘rg‘on xaritasi"
+                src="https://maps.google.com/maps?q=37.517583,67.416889&z=17&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </div>
         </div>
 
@@ -808,7 +777,6 @@ function BranchesModal({ onClose }) {
     </div>
   );
 }
-
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("Barchasi");
@@ -1180,10 +1148,7 @@ export default function App() {
           </div>
         </section>
 
-        <section
-          className="advantages section-pad"
-          id="advantages"
-        >
+        <section className="advantages section-pad" id="advantages">
           <Reveal className="section-heading">
             <div>
               <div className="eyebrow dark-eyebrow">
@@ -1238,8 +1203,8 @@ export default function App() {
             <Reveal className="feature-card feature-three" delay={240}>
               <span className="feature-number">03 / ALOQA</span>
               <div className="feature-mini-phone">
-                  <PhoneMock color="purple" model="iphone" />
-                </div>
+                <PhoneMock color="purple" model="iphone" />
+              </div>
               <div className="feature-copy">
                 <ShieldCheck size={23} />
                 <h3>Bevosita bog‘laning.</h3>
@@ -1319,9 +1284,7 @@ export default function App() {
                 </div>
 
                 <div className="product-info">
-                  <div className="product-brand">
-                    {product.brand}
-                  </div>
+                  <div className="product-brand">{product.brand}</div>
 
                   <h3>{product.name}</h3>
                   <p>{product.description}</p>
@@ -1446,7 +1409,9 @@ export default function App() {
         </section>
       </main>
 
-      {branchesOpen && <BranchesModal onClose={() => setBranchesOpen(false)} />}
+      {branchesOpen && (
+        <BranchesModal onClose={() => setBranchesOpen(false)} />
+      )}
 
       <footer>
         <a href="#top" className="brand footer-brand">
@@ -1483,9 +1448,7 @@ export default function App() {
                 <span className="eyebrow dark-eyebrow">
                   SIZNING SAVATINGIZ
                 </span>
-                <h2>
-                  Savat ({totalItems})
-                </h2>
+                <h2>Savat ({totalItems})</h2>
               </div>
 
               <button
@@ -1530,9 +1493,7 @@ export default function App() {
 
                         <div className="qty-control">
                           <button
-                            onClick={() =>
-                              changeQuantity(item.id, -1)
-                            }
+                            onClick={() => changeQuantity(item.id, -1)}
                           >
                             <Minus size={13} />
                           </button>
@@ -1540,9 +1501,7 @@ export default function App() {
                           <span>{item.quantity}</span>
 
                           <button
-                            onClick={() =>
-                              changeQuantity(item.id, 1)
-                            }
+                            onClick={() => changeQuantity(item.id, 1)}
                           >
                             <Plus size={13} />
                           </button>
