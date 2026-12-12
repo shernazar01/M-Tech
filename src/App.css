@@ -2578,3 +2578,43 @@ footer > button {
     min-height: 310px;
   }
 }
+
+
+/* Filiallar oynasi: faqat "Bizning manzillarimiz" bosilganda ochiladi */
+.address-branches-trigger {
+  width: fit-content;
+  border: 0;
+  padding: 0;
+  margin: 8px 0 12px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.address-branches-trigger:hover { color: #ed4b9b; }
+.branches-modal-backdrop {
+  position: fixed; inset: 0; z-index: 200; padding: 24px;
+  display: grid; place-items: center;
+  background: #05050bd9; backdrop-filter: blur(9px);
+}
+.branches-modal {
+  width: min(1050px, 100%); max-height: min(90vh, 850px); overflow-y: auto;
+  padding: clamp(20px, 3vw, 34px); border: 1px solid #ffffff20;
+  border-radius: 22px; color: #f8f7fb;
+  background: radial-gradient(ellipse at 10% 0%, #49204466, transparent 42%), #10111c;
+  box-shadow: 0 30px 100px #0009;
+}
+.branches-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+.branches-modal-head h2 { margin-top: 12px; font: 700 clamp(30px, 4vw, 46px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -1.8px; }
+.branches-modal-head h2 span { color: #ed4b9b; }
+.branches-modal-close { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #ffffff24; border-radius: 12px; color: #fff; background: #ffffff0b; }
+.branches-modal-content { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.5fr); gap: 16px; }
+.branches-modal-content .branch-card { align-self: start; }
+.branch-coordinates { margin-top: 10px; color: #aaa6b7; font-size: 11px; letter-spacing: .2px; }
+.branches-modal-note { margin-top: 16px; color: #aaa6b7; font-size: 11px; line-height: 1.7; }
+@media (max-width: 700px) {
+  .branches-modal-backdrop { padding: 10px; }
+  .branches-modal { padding: 18px; border-radius: 17px; max-height: 94vh; }
+  .branches-modal-content { grid-template-columns: 1fr; }
+  .branches-modal-content .branch-map, .branches-modal-content .branch-map iframe { min-height: 280px; }
+}
