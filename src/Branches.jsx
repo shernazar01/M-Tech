@@ -59,8 +59,8 @@ export default function Branches() {
 
         <div className="branch-map">
           <iframe
-            title="M-TECH Jarqo‘rg‘on filiali xaritasi"
-            src="https://www.google.com/maps?q=37.517583,67.416889&output=embed"
+            title="Jarqo‘rg‘on xaritasi"
+            src="https://maps.google.com/maps?ll=37.517583,67.416889&z=17&output=embed"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
