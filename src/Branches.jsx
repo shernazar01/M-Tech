@@ -65,11 +65,6 @@ export default function Branches() {
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
-          <div className="branch-map-caption">
-            <strong>M-TECH Jarqo‘rg‘on</strong>
-            <br />
-            Dehqon bozori ro‘parasida
-          </div>
         </div>
       </div>
     </section>
