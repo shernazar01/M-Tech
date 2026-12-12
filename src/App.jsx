@@ -1,4 +1,3 @@
-
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -648,8 +647,6 @@ function Reveal({ children, className = "", delay = 0 }) {
 }
 
 function BranchesModal({ onClose }) {
-  const [mapStyle, setMapStyle] = useState("color");
-
   const coordinates = "37°31'03.3\"N 67°25'00.8\"E";
   const mapUrl = "https://www.google.com/maps?q=37.517583,67.416889";
 
@@ -731,33 +728,7 @@ function BranchesModal({ onClose }) {
           </article>
 
           <div className="branch-map-area">
-            <div className="branch-map-toolbar">
-              <span>Xarita ko‘rinishi</span>
-
-              <div className="branch-map-switch">
-                <button
-                  type="button"
-                  className={mapStyle === "color" ? "active" : ""}
-                  onClick={() => setMapStyle("color")}
-                >
-                  Rangli
-                </button>
-
-                <button
-                  type="button"
-                  className={mapStyle === "gray" ? "active" : ""}
-                  onClick={() => setMapStyle("gray")}
-                >
-                  Rangsiz
-                </button>
-              </div>
-            </div>
-
-            <div
-              className={`branch-map ${
-                mapStyle === "gray" ? "branch-map-gray" : ""
-              }`}
-            >
+            <div className="branch-map">
               <iframe
                 title="M-TECH Jarqo‘rg‘on xaritasi"
                 src="https://maps.google.com/maps?q=37.517583,67.416889&z=17&output=embed"
@@ -777,7 +748,6 @@ function BranchesModal({ onClose }) {
     </div>
   );
 }
-
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("Barchasi");
   const [search, setSearch] = useState("");
