@@ -2,7 +2,7 @@ import React from "react";
 import { ExternalLink, MapPin, Phone } from "lucide-react";
 
 const MAP_URL =
-  "https://www.google.com/maps/search/?api=1&query=Jarqo%27rgon+Dehqon+bozori+Surxondaryo";
+  "https://www.google.com/maps?q=37.517583,67.416889";
 
 export default function Branches() {
   return (
@@ -57,10 +57,10 @@ export default function Branches() {
           </div>
         </div>
 
-        <div className="branch-map">
+       <div className="branch-map">
           <iframe
             title="Jarqo‘rg‘on xaritasi"
-            src="https://maps.google.com/maps?ll=37.517583,67.416889&z=17&output=embed"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=67.4135%2C37.5155%2C67.4203%2C37.5197&layer=mapnik&marker=37.517583%2C67.416889"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
