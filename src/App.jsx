@@ -707,6 +707,7 @@ function Reveal({ children, className = "", delay = 0 }) {
   );
 }
 
+
 function BranchesModal({ onClose }) {
   const coordinates = "37°31'03.3\"N 67°25'00.8\"E";
   const mapUrl = "https://www.google.com/maps?q=37.517583,67.416889";
@@ -715,8 +716,10 @@ function BranchesModal({ onClose }) {
     const closeOnEscape = (event) => {
       if (event.key === "Escape") onClose();
     };
+
     document.addEventListener("keydown", closeOnEscape);
     document.body.style.overflow = "hidden";
+
     return () => {
       document.removeEventListener("keydown", closeOnEscape);
       document.body.style.overflow = "";
@@ -724,35 +727,88 @@ function BranchesModal({ onClose }) {
   }, [onClose]);
 
   return (
-    <div className="branches-modal-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <section className="branches-modal" role="dialog" aria-modal="true" aria-labelledby="branches-modal-title">
+    <div
+      className="branches-modal-backdrop"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className="branches-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="branches-modal-title"
+      >
         <div className="branches-modal-head">
           <div>
-            <span className="eyebrow dark-eyebrow"><span className="eyebrow-dot" /> M-TECH MANZILLARI</span>
-            <h2 id="branches-modal-title">Bizning <span>filiallarimiz</span></h2>
+            <span className="eyebrow dark-eyebrow">
+              <span className="eyebrow-dot" />
+              M-TECH MANZILLARI
+            </span>
+
+            <h2 id="branches-modal-title">
+              Bizning <span>filiallarimiz</span>
+            </h2>
           </div>
-          <button className="branches-modal-close" onClick={onClose} aria-label="Yopish"><X size={22} /></button>
+
+          <button
+            className="branches-modal-close"
+            onClick={onClose}
+            aria-label="Yopish"
+          >
+            <X size={22} />
+          </button>
         </div>
+
         <div className="branches-modal-content">
           <article className="branch-card branch-card-active">
-            <div className="branch-card-top"><h3>M-TECH Jarqo‘rg‘on</h3><span className="branch-status">Do‘kon</span></div>
-            <p className="branch-address"><MapPin size={17} /><span>Jarqo‘rg‘on Dehqon bozori ro‘parasida.</span></p>
+            <div className="branch-card-top">
+              <h3>M-TECH Jarqo‘rg‘on</h3>
+              <span className="branch-status">Do‘kon</span>
+            </div>
+
+            <p className="branch-address">
+              <MapPin size={17} />
+              <span>Jarqo‘rg‘on Dehqon bozori ro‘parasida.</span>
+            </p>
+
             <p className="branch-coordinates">{coordinates}</p>
-            <a className="branch-phone" href={`tel:${PHONE}`}><Phone size={16} /> {PHONE}</a>
-            <a className="branch-map-link" href={mapUrl} target="_blank" rel="noreferrer">Xaritada ochish <ExternalLink size={15} /></a>
+
+            <a className="branch-phone" href={`tel:${PHONE}`}>
+              <Phone size={16} />
+              {PHONE}
+            </a>
+
+            <a
+              className="branch-map-link"
+              href={mapUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Xaritada ochish <ExternalLink size={15} />
+            </a>
           </article>
+
           <div className="branch-map">
-            <iframe title="M-TECH Jarqo‘rg‘on do‘koni xaritasi" src="https://www.google.com/maps?q=37.517583,67.416889&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-            <div className="branch-map-caption"><strong>M-TECH Jarqo‘rg‘on</strong><br />Dehqon bozori ro‘parasida</div>
+            <iframe
+              title="Jarqo‘rg‘on xaritasi"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=67.4135%2C37.5155%2C67.4203%2C37.5197&layer=mapnik&marker=37.517583%2C67.416889"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
-        <p className="branches-modal-note">Boshqa filiallar manzillari tasdiqlanmagani uchun hozircha xaritaga qo‘shilmadi.</p>
+
+        <p className="branches-modal-note">
+          Boshqa filiallar manzillari tasdiqlanmagani uchun
+          hozircha xaritaga qo‘shilmadi.
+        </p>
       </section>
     </div>
   );
 }
+
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("Barchasi");
