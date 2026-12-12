@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import "./App.css";
+import Branches from "./Branches";
 
 const TELEGRAM_USER = "sher_v1";
 const TELEGRAM = `https://t.me/${TELEGRAM_USER}`;
@@ -921,6 +922,7 @@ export default function App() {
           <button onClick={() => goTo("top")}>Bosh sahifa</button>
           <button onClick={() => goTo("catalog")}>Telefonlar</button>
           <button onClick={() => goTo("advantages")}>Afzalliklar</button>
+          <button onClick={() => goTo("branches")}>Filiallar</button>
           <button onClick={() => goTo("contact")}>Aloqa</button>
         </nav>
 
@@ -1287,6 +1289,8 @@ export default function App() {
 
           <div className="banner-star">✳</div>
         </section>
+
+        <Branches />
 
         <section className="contact section-pad" id="contact">
           <div>
